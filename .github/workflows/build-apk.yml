@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+            - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -28,9 +28,8 @@ jobs:
         with:
           channel: stable
 
-      # Generate the missing Android platform folder for this Flutter project.
       - name: Generate Android project files
-        run: flutter create --platforms=android --org com.redwa.app .
+        run: flutter create --platforms=android --org com.redwa.app --project-name redwa .
 
       - name: Install dependencies
         run: flutter pub get
@@ -46,5 +45,3 @@ jobs:
         with:
           name: REDWA-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
-          
