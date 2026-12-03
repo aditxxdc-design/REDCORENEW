@@ -1,4 +1,5 @@
 
+
 name: Build REDWA APK
 
 on:
@@ -39,8 +40,18 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Create icon configuration
+        run: |
+          cat > flutter_launcher_icons.yaml <<'EOF'
+          flutter_launcher_icons:
+            android: true
+            ios: false
+            image_path: "assets/icon/app_icon.png"
+            min_sdk_android: 21
+          EOF
+
       - name: Generate launcher icon
-        run: dart run flutter_launcher_icons
+        run: dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
 
       - name: Build release APK
         run: flutter build apk --release
