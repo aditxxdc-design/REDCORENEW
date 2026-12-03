@@ -1,5 +1,4 @@
 
-
 name: Build REDWA APK
 
 on:
@@ -31,6 +30,13 @@ jobs:
         with:
           channel: stable
 
+      - name: Prepare Flutter structure
+        run: |
+          mkdir -p lib
+          if [ -f main.dart ] && [ ! -f lib/main.dart ]; then
+            mv main.dart lib/main.dart
+          fi
+
       - name: Generate Android project
         run: flutter create --platforms=android --org com.redwa.app --project-name redwa .
 
@@ -46,7 +52,7 @@ jobs:
           flutter_launcher_icons:
             android: true
             ios: false
-            image_path: "assets/icon/app_icon.png"
+            image_path: "app_icon.png"
             min_sdk_android: 21
           EOF
 
@@ -62,3 +68,4 @@ jobs:
           name: REDWA-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+          
