@@ -1,8 +1,10 @@
+
 name: Build REDWA APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -14,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-            - name: Checkout source
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -45,3 +47,5 @@ jobs:
         with:
           name: REDWA-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+          
