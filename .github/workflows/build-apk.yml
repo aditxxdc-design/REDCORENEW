@@ -30,8 +30,11 @@ jobs:
         with:
           channel: stable
 
-      - name: Generate Android project files
+      - name: Generate Android project
         run: flutter create --platforms=android --org com.redwa.app --project-name redwa .
+
+      - name: Install icon package
+        run: flutter pub add --dev flutter_launcher_icons
 
       - name: Install dependencies
         run: flutter pub get
@@ -41,3 +44,10 @@ jobs:
 
       - name: Build release APK
         run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: REDWA-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
